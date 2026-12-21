@@ -1389,7 +1389,7 @@
 
 
 // Приклад події "change" для елементів "select" :
-
+//.......................   HTML :
 // <p>
 //   Selected option text: <span class="text-output">none</span>
 // <p>
@@ -1403,24 +1403,24 @@
 //     <option value="vegetarian">Vegetarian</option>
 //     <option value="smoked_salmon">Smoked Salmon</option>
 //   </select>
+//.......................
 
+const textOutput = document.querySelector(".text-output");
+const valueOutput = document.querySelector(".value-output");
+const select = document.querySelector(".pizza-select");
 
-// const select = document.querySelector(".pizza-select");
-// const textOutput = document.querySelector(".text-output");
-// const valueOutput = document.querySelector(".value-output");
+select.addEventListener("change", setOutput);
 
-// select.addEventListener("change", setOutput);
+function setOutput(event) {
+  const selectedOptionValue = event.currentTarget.value;  //  елемент, на якому зараз виконується обробник, тобто select (бо саме на нього повішено слухача). Це надійніше, ніж event.target, особливо коли подія спливає.      //  event.currentTarget.value — значення вибраної опції (атрибут value, наприклад "four_meats").
+  const selectedOptionIndex = event.currentTarget.selectedIndex;   //   індекс (порядковий номер, починаючи з 0) вибраної опції в списку.
+  const selectedOptionText =
+    event.currentTarget.options[selectedOptionIndex].text;   //  текст вибраної опції (те, що бачить користувач, наприклад "Four Meats"). options — колекція всіх <option> у select.
 
-// function setOutput(event) {
-//   const selectedOptionValue = event.currentTarget.value;
-//   const selectedOptionIndex = event.currentTarget.selectedIndex;
-//   const selectedOptionText =
-//     event.currentTarget.options[selectedOptionIndex].text;
-
-//   textOutput.textContent = selectedOptionText;
-//   valueOutput.textContent = selectedOptionValue;
-// }
-
+    //  Далі textContent обох span-ів оновлюється:
+  textOutput.textContent = selectedOptionText;     //  у ".text-output" записується текст опції
+  valueOutput.textContent = selectedOptionValue;   //   у ".value-output" записується value
+}
 
 // .............................
 // .............................
