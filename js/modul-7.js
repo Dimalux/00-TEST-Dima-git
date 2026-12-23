@@ -2691,16 +2691,17 @@ console.log(event);
 
 // !!! якщо в тегу НЕ буде атрибута name="..." - НЕ буде доступу до текстового полю (наприклад, якщо не буде name="email" (перщий input) - в event.target.elements зникне ключ "email") і ми не зможемо з ним взаємодіяти !!!
 
-console.log(event.target.elements.email.value);
-console.log(event.target.elements.password.value);
-console.log(event.target.elements.comment.value);
+// console.log(event.target.elements.email.value);
+// console.log(event.target.elements.password.value);
+// console.log(event.target.elements.comment.value);
+
+// для прикладу створимо об'єкт info :
+const info = {email: event.target.elements.email.value, password: event.target.elements.password.value, comment: event.target.elements.comment.value}
+console.log(info);
 
 // Після відправлення форми (подія "submit"), треба її очистити за допомогою методу "reset()" :
 event.target.reset();
-
 }
-
-
 
 // .............................
 // .............................
@@ -2709,7 +2710,6 @@ event.target.reset();
 //      УРОК-2  M-07-04.     Події клавіатури: keypress, keydown, keyup          (дивись рядок 1223)
 //                           Обмеження keypress
 //                           Властивості key (event.key) та code (event.code)    (дивись рядок 1259)       (1:22:40) :
-
 
 // Слухач подій вішається на весь наш "document" :
 
