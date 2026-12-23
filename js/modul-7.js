@@ -2643,8 +2643,7 @@ function setOutput(event) {
 // - Дії браузера за замовчуванням
 // - Властивість "elements"
 
-// Задача :  Оброби форму та збери відгук користувача в об'єкт :
-
+// Задача-2   (0:55:15):  Оброби форму та збери відгук користувача в об'єкт :
 
 //  <form class="js-form feedback-form">
 //     <input
@@ -2669,37 +2668,37 @@ function setOutput(event) {
 //     <button type="submit" class="form-button">Submit</button>
 // </form>
 
+// (0:55:15)
 
+const form = document.querySelector(".js-form");
 
-// const form = document.querySelector(".js-form");
+// Подію відправлення форми "submit" ми завжди вішаємо на ФОРМУ, а НЕ на кнопку "Submit" на яку ми натискаємо, щоб відправити форму :
 
-// // Подію відправлення форми "submit" ми завжди вішаємо на ФОРМУ, а НЕ на кнопку "Submit" на яку ми натискаємо, щоб відправити форму :
+form.addEventListener("submit", handleSubmit);
 
-// form.addEventListener("submit", handleSubmit);
+function handleSubmit(event) {
 
-// function handleSubmit(event) {
+  // Для того щоб сторінка НЕ ПЕРЕЗАВАНТАЖУВАЛАСЬ після відправлення форми (натисканні кнопки "Submit") використовуємо метод "event.preventDefault()", якій і припиняє цю дефолтну поведінку боаузера :
+event.preventDefault();
 
-//   // Для того щоб сторінка НЕ ПЕРЕЗАВАНТАЖУВАЛАСЬ після відправлення форми (натисканні кнопки "Submit") використовуємо метод "event.preventDefault()", якій і припиняє цю дефолтну поведінку боаузера :
-// event.preventDefault();
+// Подивимось в консолі на об'єкт "event" :
+console.log(event);
 
-// // Подивимось в консолі на об'єкт "event" :
-// console.log(event);
+// В властивості "target" є дуже цікава властивість "elements" (event.target.elements), в якій є посилання на наші перщий input (знаходиться під ключем "email"), другий input (знаходиться під клбчем "password"), textarea (знаходиться під клбчем "comment") - тобто в нашій формі ми можемо отримати доступ до вкладених текстових полів. Доступ до цих полів отримується завдяки атрибутам в нашій формі :
+// - name="email" (перщий input), 
+// - name="password" (другий input), 
+// - name="comment" (textarea).
 
-// // В властивості "target" є дуже цікава властивість "elements" (event.target.elements), в якій є посилання на наші перщий input (знаходиться під ключем "email"), другий input (знаходиться під клбчем "password"), textarea (знаходиться під клбчем "comment") - тобто в нашій формі ми можемо отримати доступ до вкладених текстових полів. Доступ до цих полів отримується завдяки атрибутам в нашій формі :
-// // - name="email" (перщий input), 
-// // - name="password" (другий input), 
-// // - name="comment" (textarea).
+// !!! якщо в тегу НЕ буде атрибута name="..." - НЕ буде доступу до текстового полю (наприклад, якщо не буде name="email" (перщий input) - в event.target.elements зникне ключ "email") і ми не зможемо з ним взаємодіяти !!!
 
-// // !!! якщо в тегу НЕ буде атрибута name="..." - НЕ буде доступу до текстового полю (наприклад, якщо не буде name="email" (перщий input) - в event.target.elements зникне ключ "email") і ми не зможемо з ним взаємодіяти !!!
+console.log(event.target.elements.email.value);
+console.log(event.target.elements.password.value);
+console.log(event.target.elements.comment.value);
 
-// console.log(event.target.elements.email.value);
-// console.log(event.target.elements.password.value);
-// console.log(event.target.elements.comment.value);
+// Після відправлення форми (подія "submit"), треба її очистити за допомогою методу "reset()" :
+event.target.reset();
 
-// // Після відправлення форми (подія "submit"), треба її очистити за допомогою методу "reset()" :
-// event.target.reset();
-
-// }
+}
 
 
 
