@@ -952,7 +952,7 @@ const LS_KEY = 'basket';
 
 const shopContainer = document.querySelector(".js-list-shop");
 
-console.log(shopContainer);
+// console.log(shopContainer);
 
 shopContainer.insertAdjacentHTML("beforeend", createMarkup(instruments));
 
