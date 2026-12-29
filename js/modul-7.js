@@ -2755,16 +2755,16 @@ event.target.reset();
 // // Приклад (1:30:50).
 // Можна написати цікавий код для заборони копіювання текста зі сторінки (наприклад при проходженні ТЕСТІВ) :
 
-// document.addEventListener("keydown", handlePress);
+document.addEventListener("keydown", handlePress);
 
-// function handlePress(event) {
-//     if(event.ctrlKey && event.code === "KeyC") {
-//       // Де "evt.ctrlKey" — це булева властивість (true/false) об'єкта події (KeyboardEvent, MouseEvent тощо), яка показує, чи була затиснута клавіша Ctrl у момент події.
-//       // Для фіксації в консолі натискання "Ctrl+C" :
-//     console.log("Копіювання ЗАБОРОНЕНО !!!");
-//   event.preventDefault();
-//     }    
-// }
+function handlePress(event) {
+    if(event.ctrlKey && event.code === "KeyC") {
+      // Де "evt.ctrlKey" — це булева властивість (true/false) об'єкта події (KeyboardEvent, MouseEvent тощо), яка показує, чи була затиснута клавіша Ctrl у момент події.
+      // Для фіксації в консолі натискання "Ctrl+C" :
+    console.log("Копіювання ЗАБОРОНЕНО !!!");
+  event.preventDefault();    //   припиняємо дефолтну поведінку браузера, якщо була натиснута комбінація клавіш "Ctrl+C".    Чому event.preventDefault() блокує копіювання ???  Браузер для багатьох подій має вбудовану (типову) реакцію («дефолтна поведінка» браузера). Її не треба програмувати — вона є за замовчуванням, наприклад, типові дії браузера :  1) keydown з Ctrl+C	Скопіювати виділений текст у буфер обміну;   2) keydown з Ctrl+V	Вставити з буфера;    3) keydown з Ctrl+X	Вирізати;   4) keydown з F5	Перезавантажити сторінку;   5) click на <a href="...">	Перейти за посиланням;  6) submit на <form>	Надіслати форму......  Метод "event.preventDefault()" об'єкта події СКАСОВУЄ типову дію браузера для цієї конкретної події.
+    }    
+}
 
 // // Що відбувається:
 // // 1) Ви натискаєте Ctrl+C;
